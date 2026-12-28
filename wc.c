@@ -17,6 +17,7 @@ int main(int argc,char * argv[])
     }
 int bytes=0;
 int line=0;
+int characters=0;
 int ch;
 while((ch=fgetc(fp))!=EOF)
 {
@@ -25,12 +26,24 @@ while((ch=fgetc(fp))!=EOF)
     {
         line++;
     }
+    if(ch==' ' || ch=='\n' || ch=='\t' ||ch=='\r' || ch=='\f' ||ch=='\v')
+    {
+        continue;
+    }
+    else{
+        characters++;
+    }
     // if(ch==' ' || ch=='\n' )
 
 }
+
 printf("the bytes read are %d",bytes);
 printf("\n");
 printf("the lines read are %d",line);
+printf("\n");
+printf("the number of characters are %d",characters);
+printf("\n");
+
 return 0;
 
 }
